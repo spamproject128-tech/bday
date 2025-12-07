@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Vippu🎉</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div id="audioControls" style="position:fixed;bottom:16px;left:16px;z-index:9999">
+        <button id="playBtn">Play music</button>
+    </div>
+
+    <audio id="bg-music" loop preload="auto">
+        <source src="audio.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        (function () {
+            const audio = document.getElementById('bg-music');
+            const btn = document.getElementById('playBtn');
+
+            // Try to start muted (some browsers allow muted autoplay)
+            audio.muted = true;
+            audio.play().catch(() => { /* ignore autoplay failures */ });
+
+            btn.addEventListener('click', async () => {
+                try {
+                    if (audio.paused) {
+                        audio.muted = false; // unmute on user interaction
+                        await audio.play();
+                        btn.textContent = 'Pause music';
+                    } else {
+                        audio.pause();
+                        btn.textContent = 'Play music';
+                    }
+                } catch (err) {
+                    console.warn('Audio play failed:', err);
+                }
+            });
+        })();
+    </script>
+
+    <div class="container">
+        <h1 class="title">Happy Birthday Vipuu ❤️. </h1>
+        <p class="subtitle">A small journey of our memories… tap to reveal each one ✨</p>
+
+        <div class="cards-wrapper" id="cardsWrapper">
+
+            <div class="card hidden" onclick="revealNext(0)">
+                <img src="shivoham.jpg" alt="Memory 1">
+                <p>The day we met as a stangers, where I just saw you after the first round of technical interview and
+                    you also saw me and I asked for a coffee and immediately you left after that. Everything started
+                    from
+                    that moment❤️</p>
+            </div>
+
+            <div class="card hidden" onclick="revealNext(1)">
+                <img src="Kapoor's cafe.jpg" alt="Memory 2">
+                <p>Every moment with you feels magical, after asking you out for 100s of time, finally one day you
+                    decided to meet me. I don't know what made you meet me, where it all started. After that we could'nt
+                    meet frequently, the struggles we had to meet, the very first time holding hands on the street and
+                    walking for even like 10 mins, Oh god the feeling is priceless Vipra.I'm very lucky to have you in
+                    my life.❤️</p>
+            </div>
+
+            <div class="card hidden" onclick="revealNext(2)">
+                <img src="Malleshwaram.jpg" alt="Memory 3" >
+                <p>All thanks to god and I'm forever greatful to the all mighty as well as you mom for gifting such a
+                    beautiful soul. Becuase untill we go to malleshwaram we were in confusion and I had really hyped so
+                    much about myself that, like to hold hands and talk like anything and on that it was completely
+                    contradiction to what I had hyped myself.❤️ </p>
+            </div>
+
+            <div class="card hidden" onclick="revealNext(3)">
+                <img src="Pizza.jpg" alt="Memory 4">
+                <p>Thank you for filling my life with love. Everything feels dream, I had never imagined
+                    that I would love someone so much, or even being in relationship.
+                    I've always searched for that special person who would complete me, and I found you.❤️
+                </p>
+            </div>
+
+            <div class="card hidden" onclick="revealNext(4)">
+                <img src="Kiddos.jpg" alt="Memory 4">
+                <p>Thank you for accepting me, who I'm. Yes I don't listen to you, but it doesn't mean I don't
+                    disrespect you. You are always my priority. I would be angry sometimes, but the love I have for you
+                    is never fading. The best thing about us is we choose eachother every morning after evey fight,
+                    cries and laugh.❤️</p>
+            </div>
+
+            <div class="card hidden" onclick="revealNext(5)">
+                <img src="forum.jpg" alt="Memory 4">
+                <p>I'm just short of words da, while writing this, I felt so happy that being a CS grad I can do better
+                    things for you, I promise you that no matter what we'll stay together till the very last breath of
+                    mine, as I always tell I can't imagine a world without you, so it should be me first who leaves. I
+                    also promise you that I would go to any extinct to care you.Enough for today let's celebrate come...
+                    Vipuuuu ❤️</p>
+            </div>
+        </div>
+        <p class="subtitle">Made with Jaasthi love - Pu❤️</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
